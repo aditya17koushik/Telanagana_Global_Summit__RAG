@@ -5,13 +5,16 @@ from rag.ingestion import load_pdf
 
 def chunk_docs(docs:list[Document],chunk_size:int=500,chunk_overlap:int=75) -> list[Document]:
     """Chunk a list of Documents into smaller Documents."""
-    if chunk_size<=0:
-        raise ValueError(f"chunk_size must be positive, got {chunk_size}")
-    if chunk_overlap<=0:
-        raise ValueError(f"chunk_overlap must be positive, got {chunk_overlap}")
+    if chunk_size <= 0:
+         raise ValueError(f"chunk_size must be positive, got {chunk_size}")
+    if chunk_overlap < 0:
+        raise ValueError(f"chunk_overlap must be non-negative, got {chunk_overlap}")
+    if chunk_overlap >= chunk_size:
+        raise ValueError(
+            f"chunk_overlap ({chunk_overlap}) must be smaller than chunk_size ({chunk_size})"
+        )
     if not docs:
         raise ValueError("docs must be a non-empty list of Documents")
-
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,

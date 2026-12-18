@@ -54,7 +54,7 @@ def is_relevant(docs: list[Document]) -> bool:
     """True if the best chunk clears the relevance threshold."""
     if not docs:
         return False
-    threshold = float(os.getenv("MIN_RELEVANCE", MIN_RELEVANCE_DEFAULT))
+    threshold = float(os.getenv("MIN_RELEVANCE") or MIN_RELEVANCE_DEFAULT)
     best = max(d.metadata.get("rerank_score", 0.0) for d in docs)
     return best >= threshold
 

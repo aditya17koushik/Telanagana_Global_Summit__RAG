@@ -1,11 +1,16 @@
-pymupdf
-python-dotenv
-langchain_openai
-langchain>=1.0
-langchain-core>=1.0
-langchain-community>=0.4
-langchain-text-splitters>=1.0
-langchain_chroma
-rank-bm25 
-sentence-transformers #cross-encoder/ms-marco-MiniLM-L-6-v2
-streamlit
+chromadb==1.5.9
+langchain-chroma==1.2.0
+langchain-classic==1.1.0
+langchain-community==0.4.2
+langchain-core==1.9.5
+langchain-openai==1.8.11
+langchain-protocol==0.0.22
+langchain-text-splitters==1.2.0
+pymupdf==2.2
+pymupdf4llm==2.2
+pymupdf_layout==2.2
+pytest==9.2.0
+python-dotenv==1.2.4
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+streamlit==1.68.0
